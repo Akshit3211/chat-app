@@ -12,7 +12,7 @@ const io = new Server(server);
 
 // Connect MongoDB
 mongoose.connect('mongodb://127.0.0.1:27017/chatApp')
-.then(() => console.log('✅ MongoDB connected'))
+.then(() => console.log(' MongoDB connected'))
 .catch(err => console.log('❌ MongoDB connection error:', err));
 
 // Middleware
@@ -54,9 +54,9 @@ app.get('/logout', (req, res) => {
   req.session.destroy(() => res.redirect('/'));
 });
 
-// ✅ Socket.IO with MongoDB
+// Socket.IO with MongoDB
 io.on('connection', async (socket) => {
-  console.log('🟢 User connected:', socket.id);
+  console.log(' User connected:', socket.id);
 
   // Load last 50 messages when a new user connects
   const messages = await Message.find().sort({ createdAt: 1 }).limit(50);
@@ -96,5 +96,6 @@ io.on('connection', async (socket) => {
 
 // Start server
 server.listen(3000, () => {
-  console.log('✅ Server running at http://localhost:3000');
+  console.log(' Server running at http://localhost:3000');
 });
+
